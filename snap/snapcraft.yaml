@@ -18,6 +18,7 @@ parts:
   bzoing:
     source: .
     plugin: python
+    python-constraints: [snap/constraints.txt]
     stage-packages:
       - xdg-user-dirs
       - python3-xdg

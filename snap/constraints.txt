@@ -1,0 +1,4 @@
+# Workaround for https://github.com/canonical/snapcraft/issues/6549
+# The GNOME SDK shadows the venv pip; pip 26.3's entry point imports
+# `cli`, which the SDK's pip 24 does not provide.
+pip<26.3
