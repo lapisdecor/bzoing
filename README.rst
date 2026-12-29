@@ -38,6 +38,9 @@ If you wish you can also start bzoing from a terminal with:
 
 You should see a yellow bell on your system tray. Click it to start using bzoing.
 
+At startup, overdue reminders with notifications enabled are shown as silent
+desktop notifications. All overdue reminders are available in Past Tasks.
+
 Connect the required interfaces
 -------------------------------
 
