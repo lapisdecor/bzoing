@@ -56,6 +56,7 @@ class BzoingApplication(Gtk.Application):
     def do_activate(self):
         if share.tasklist is None:
             share.tasklist = Bzoinq()
+            share.tasklist.notify_missed_tasks()
             self._monitor = Monitor(share.tasklist)
             self._monitor.start()
             self._start_tray()

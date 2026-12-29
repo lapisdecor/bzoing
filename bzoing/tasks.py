@@ -132,6 +132,21 @@ class Bzoinq():
     def get_due_tasks(self):
         return self.due_task_list
 
+    def notify_missed_tasks(self):
+        """Show silent notifications for the tasks already due at startup."""
+        for task in self.due_task_list:
+            if not task.notify:
+                continue
+            try:
+                subprocess.Popen([
+                    "notify-send", "-a", "Bzoing",
+                    "-h", "boolean:suppress-sound:true", "--",
+                    task.description, "Missed reminder",
+                ])
+            except OSError as error:
+                print(f"Could not show missed reminders: {error}")
+                return
+
     def clear_due_tasks(self):
         self.due_task_list = []
 
